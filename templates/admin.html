@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Verification queue</h1>
+<p>{% for s in stats %}{{s.status|capitalize}}: <b>{{s.n}}</b> &nbsp; {% endfor %}</p>
+{% for r in queue %}<div class="row flag"><b>{{r.product_name}}</b>, {{r.rating}} stars<p>{{r.review_text}}</p>
+<p>Fake score: <b>{{'%.0f'|format(r.fake_probability*100)}}%</b>. Alerts: {{r.alerts or 'none'}}</p>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="review_id" value="{{r.review_id}}">
+<button name="decision" value="approve">Approve</button> <button name="decision" value="reject" class="no">Reject</button></form></div>
+{% else %}<p>Nothing to verify.</p>{% endfor %}{% endblock %}

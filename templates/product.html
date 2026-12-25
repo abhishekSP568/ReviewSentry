@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>{{item.product_name}}</h1>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<label>Rating<select name="rating">{% for i in [5,4,3,2,1] %}<option>{{i}}</option>{% endfor %}</select></label>
+<label>Your review<textarea name="text" rows="4" maxlength="2000" required></textarea></label>
+<small id="count"></small><button>Post review</button></form><h2>Reviews</h2>
+{% for r in reviews %}<div class="row"><b>{{r.name}}</b> {{'★'*r.rating}}<p>{{r.review_text}}</p></div>
+{% else %}<p>No reviews yet. Be the first to write one.</p>{% endfor %}{% endblock %}

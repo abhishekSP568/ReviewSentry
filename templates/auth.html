@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>{{ 'Log in' if mode=='login' else 'Register' }}</h1>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% if mode=='register' %}<label>Name<input name="name" required maxlength="100"></label>{% endif %}
+<label>Email<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" required minlength="6"></label>
+<button>{{ 'Log in' if mode=='login' else 'Create account' }}</button></form>{% endblock %}
